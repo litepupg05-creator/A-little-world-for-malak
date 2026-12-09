@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World for Malak ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--pink:#ff9fbe;
+--light:#ffe2ec;
+--purple:#a994ff;
+--dark:#251b38;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:'Cairo',sans-serif;
+background:#171329;
+color:white;
+overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+
+#stars{
+position:fixed;inset:0;
+pointer-events:none;z-index:0;
+overflow:hidden;
+}
+.star{
+position:absolute;background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+from{opacity:.15;transform:scale(.7)}
+to{opacity:1;transform:scale(1.4)}
+}
+
+section{
+position:relative;z-index:1;
+padding:90px 20px;
+}
+.hero{
+min-height:100vh;
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+text-align:center;
+background:
+radial-gradient(ellipse at 50% 30%,#49305f 0%,transparent 60%),
+linear-gradient(150deg,#171329,#30203f,#19152f);
+}
+.eyebrow{
+color:#ffb7ce;letter-spacing:3px;
+font-size:12px;direction:ltr;
+}
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:clamp(48px,11vw,90px);
+color:#ffc3d8;margin:15px 0;
+text-shadow:0 0 35px #ff8eae77;
+animation:float 4s ease-in-out infinite;
+}
+.hero h2{font-size:22px;color:#fff0f6;font-weight:500}
+.hero p{
+color:#d8c9e5;max-width:400px;
+line-height:2;margin:15px auto 28px;
+font-size:14px;
+}
+.main-heart{
+font-size:65px;
+filter:drop-shadow(0 0 25px #ff8eae);
+animation:heartbeat 1.5s infinite;
+}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes heartbeat{
+0%,100%{transform:scale(1)}
+15%{transform:scale(1.18)}
+30%{transform:scale(1)}
+45%{transform:scale(1.12)}
+}
+.btn{
+border:1px solid #ffffff55;
+color:white;padding:13px 28px;
+border-radius:40px;
+background:linear-gradient(120deg,#e77ca9,#9d83e8);
+box-shadow:0 8px 30px #e77ca944;
+font-size:14px;transition:.3s;
+}
+.btn:hover{
+transform:translateY(-4px) scale(1.04);
+box-shadow:0 12px 35px #e77ca977;
+}
+.scroll{
+position:absolute;bottom:25px;
+color:#cdb9dc;font-size:12px;
+animation:float 2s infinite;
+}
+
+.section-title{
+text-align:center;font-size:30px;
+color:#ffc1d8;margin-bottom:12px;
+}
+.section-sub{
+text-align:center;color:#c9bbd6;
+font-size:13px;margin-bottom:40px;
+}
+
+/* LETTER */
+
+.letter-section{
+text-align:center;
+background:linear-gradient(180deg,#19152f,#30203f);
+}
+.envelope{
+width:min(320px,85vw);
+height:205px;margin:65px auto 20px;
+position:relative;cursor:pointer;
+perspective:1000px;
+}
+.env-body{
+position:absolute;inset:0;
+background:#d982a9;border-radius:8px;
+}
+.env-body:before{
+content:"";position:absolute;
+bottom:0;left:0;
+border-left:160px solid #f5a9c4;
+border-right:160px solid #ee9ab9;
+border-top:110px solid transparent;
+border-bottom:95px solid #e994b5;
+border-radius:0 0 8px 8px;z-index:3;
+}
+.flap{
+position:absolute;top:0;left:0;
+width:0;height:0;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-top:120px solid #ffbfd4;
+transform-origin:top;transition:transform .8s;
+z-index:5;
+}
+.envelope.open .flap{
+transform:rotateX(180deg);z-index:0;
+}
+.seal{
+position:absolute;top:85px;left:50%;
+transform:translateX(-50%);
+font-size:35px;z-index:6;transition:.5s;
+}
+.envelope.open .seal{opacity:0}
+.letter-paper{
+position:absolute;width:88%;height:170px;
+left:6%;top:15px;
+background:#fff5f9;color:#57364d;
+border-radius:5px;padding:22px 12px;
+font-size:13px;line-height:2;
+transition:transform .9s,height .9s;
+z-index:2;overflow:hidden;
+}
+.envelope.open .letter-paper{
+transform:translateY(-135px);
+height:270px;z-index:4;
+}
+.paper-content{opacity:0;transition:opacity .5s .4s}
+.envelope.open .paper-content{opacity:1}
+.paper-content h3{color:#d46d9b;margin-bottom:10px}
+
+/* APOLOGY */
+
+.apology{background:#30203f}
+.cards{
+max-width:850px;margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+.card{
+padding:27px 20px;
+border:1px solid #ffffff18;
+background:#ffffff0b;border-radius:22px;
+text-align:center;transition:.4s;
+backdrop-filter:blur(10px);
+}
+.card:hover{
+transform:translateY(-8px);
+background:#ffffff16;
+border-color:#ff9fbe77;
+}
+.card .emoji{font-size:35px;margin-bottom:12px}
+.card h3{color:#ffc1d8;font-size:17px;margin-bottom:8px}
+.card p{color:#d8cbdc;font-size:13px;line-height:2}
+
+/* GAME */
+
+.game-section{
+text-align:center;
+background:linear-gradient(180deg,#30203f,#211934);
+}
+.game-box{
+max-width:480px;margin:auto;
+padding:30px 20px;
+background:#ffffff0c;
+border:1px solid #ffffff25;
+border-radius:25px;
+box-shadow:0 15px 45px #0002;
+}
+.progress-track{
+height:7px;background:#ffffff20;
+border-radius:20px;overflow:hidden;
+margin:15px 0 25px;
+}
+.progress-fill{
+height:100%;width:0%;
+background:linear-gradient(90deg,#ff8eae,#b69bff);
+transition:.5s;
+}
+.level-label{color:#ffc1d8;font-size:13px}
+.game-emoji{
+font-size:58px;margin:15px 0;
+animation:float 3s infinite;
+}
+.game-question{
+line-height:2.2;color:#eee0f0;
+margin:15px 0;
+}
+.game-choices{
+display:grid;grid-template-columns:1fr 1fr;
+gap:12px;margin-top:25px;
+}
+.game-choice{
+border:1px solid #ffb4d055;
+background:#ffffff12;color:white;
+padding:15px 8px;border-radius:15px;
+font-size:15px;transition:.25s;
+}
+.game-choice:hover{
+background:#ff9fbe33;
+transform:scale(1.04);
+}
+.game-choice:disabled{opacity:.5;cursor:default}
+.feedback{
+margin-top:20px;min-height:45px;
+color:#ffc1d8;font-size:13px;
+line-height:2;
+}
+.hint-btn{
+background:transparent;
+border:1px solid #ffffff44;
+color:#e7c9ed;border-radius:30px;
+padding:8px 18px;margin-top:10px;
+font-size:12px;
+}
+.hint-btn:hover{background:#ffffff15}
+.game-reward{
+display:none;animation:appear .8s;
+}
+.reward-heart{
+font-size:65px;
+animation:heartbeat 1.2s infinite;
+}
+.love-letter{
+text-align:right;
+background:#ffffff12;
+padding:22px;border-radius:18px;
+margin-top:20px;line-height:2.3;
+color:#fff0f6;font-size:13px;
+}
+.love-letter h3{
+text-align:center;color:#ffc1d8;
+margin-bottom:15px;font-size:20px;
+}
+.love-letter .ending{
+text-align:center;color:#ffbad4;
+margin-top:20px;font-size:17px;
+}
+@keyframes appear{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* MEMORIES */
+
+.memories{
+background:linear-gradient(180deg,#211934,#342342);
+}
+.memory-grid{
+max-width:900px;margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+.memory{
+border-radius:18px;overflow:hidden;
+background:#ffffff10;
+border:1px solid #ffffff20;
+transition:.4s;
+}
+.memory:hover{transform:translateY(-7px) rotate(-1deg)}
+.memory img{
+width:100%;height:250px;
+object-fit:cover;display:block;
+}
+.memory p{
+text-align:center;padding:15px;
+color:#ffd2e1;font-size:13px;
+}
+
+/* PROMISE */
+
+.promise{
+min-height:75vh;text-align:center;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+background:radial-gradient(circle at center,#633d64 0%,#24182f 65%);
+}
+.promise-box{
+max-width:650px;line-height:2.3;
+color:#f6e4f0;font-size:15px;
+padding:30px;
+}
+.promise h2{
+color:#ffc1d8;font-size:32px;
+margin-bottom:20px;
+}
+.big-love{
+font-family:'Playfair Display',serif;
+font-size:45px;color:#ffb5d0;
+margin:25px 0;direction:ltr;
+}
+footer{
+text-align:center;padding:30px;
+background:#171329;color:#a99bb6;
+font-size:12px;
+}
+
+/* EFFECTS */
+
+.float-heart{
+position:fixed;z-index:20;
+pointer-events:none;
+animation:rise 1.5s ease-out forwards;
+font-size:23px;
+}
+@keyframes rise{
+0%{opacity:1;transform:translateY(0) scale(.5)}
+100%{opacity:0;transform:translateY(-150px) scale(1.5) rotate(35deg)}
+}
+.reveal{
+opacity:0;transform:translateY(35px);
+transition:1s;
+}
+.reveal.visible{
+opacity:1;transform:translateY(0);
+}
+.music-btn{
+position:fixed;left:18px;bottom:18px;
+z-index:30;border:1px solid #ffffff44;
+background:#3c2a51;color:white;
+border-radius:50%;width:48px;height:48px;
+font-size:20px;
+}
+
+@media(max-width:500px){
+section{padding:75px 17px}
+.hero h2{font-size:19px}
+.section-title{font-size:25px}
+.memory img{height:220px}
+.big-love{font-size:36px}
+.game-box{padding:25px 14px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">A SPECIAL LITTLE UNIVERSE</div>
+  <div class="main-heart">♡</div>
+  <h1>Malak</h1>
+  <h2>أهلًا بيكي في عالمك يا بطتي ♡</h2>
+  <p>
+    عملتلك العالم الصغير ده مخصوص...
+    عشان فيه كلام كتير جوايا نفسي أوصلهولك،
+    وحاجات كتير نفسي تعرفيها.
+  </p>
+  <button class="btn" onclick="goTo('letter')">
+    عندي رسالة ليكي ✉
+  </button>
+  <div class="scroll">اسحبي لتحت واكتشفي المفاجآت ↓</div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section" id="letter">
+  <h2 class="section-title">رسالة من قلبي لقلبك</h2>
+  <p class="section-sub">في ظرف صغير جواه كلام كبير...</p>
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="env-body"></div>
+    <div class="letter-paper">
+      <div class="paper-content">
+        <h3>ملاكي الحلو ♡</h3>
+        أنا عارف إني زعلتك، وعارف إن الكلام لوحده مش كفاية...
+        بس فيه كلام نفسي تقريه من قلبي.
+        <br><br>
+        إنتِ مش شخص عادي في حياتي.
+        إنتِ إنسانة تستاهل الاهتمام والتقدير والحب.
+      </div>
+    </div>
+    <div class="flap"></div>
+    <div class="seal">💗</div>
+  </div>
+  <p style="color:#d8c5db;font-size:12px">
+    اضغطي على الظرف عشان تفتحيه ♡
+  </p>
+</section>
+
+<!-- APOLOGY -->
+<section class="apology">
+  <h2 class="section-title">فيه 3 حاجات عايزك تعرفيهم</h2>
+  <p class="section-sub">مش مجرد كلام حلو، دي حاجات أنا مؤمن بيها.</p>
+
+  <div class="cards">
+    <div class="card reveal">
+      <div class="emoji">🥺</div>
+      <h3>أنا آسف</h3>
+      <p>
+        آسف على كل لحظة حسستك فيها إنك مش مهمة،
+        أو إن وجودك في حياتي مش واخد حقه.
+        مكنش ينفع أتعامل معاكي بالشكل ده.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="emoji">🫶🏻</div>
+      <h3>إنتِ مهمة</h3>
+      <p>
+        زعلك مش حاجة بسيطة بالنسبالي،
+        ومشاعرك مش حاجة ينفع أعديها.
+        إنتِ تستاهلي أسمعك وأفهمك وأقدّرك.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="emoji">🌷</div>
+      <h3>عايز أصلّح</h3>
+      <p>
+        مش عايز أوعدك بكلام كبير وخلاص.
+        عايز أكون أحسن في تصرفاتي،
+        وأثبتلك إن اهتمامي بيكي حقيقي.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- THE LOST HEARTS GAME -->
+<section class="game-section" id="lost-hearts">
+
+  <div class="eyebrow">A LITTLE ADVENTURE FOR YOU</div>
+  <h2 class="section-title">The Lost Hearts 💗</h2>
+  <p class="section-sub">
+    يا كوكتي، 3 ألغاز مستنيين شطارتك عشان توصلي لمفاجأتك!
+  </p>
+
+  <div class="game-box">
+
+    <div class="level-label" id="gameProgress">
+      المرحلة 1 من 3
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="game-emoji" id="gameEmoji">🔮</div>
+
+    <h3 id="gameTitle" style="color:#ffc1d8;margin-bottom:12px">
+      سر القلب المفقود
+    </h3>
+
+    <div class="game-question" id="gameQuestion">
+      2 ❤️ — 4 ❤️ — 6 ❤️ — ؟
+      <br>إيه الرقم اللي المفروض ييجي بعد كده؟
+    </div>
+
+    <div class="game-choices" id="gameChoices"></div>
+
+    <div class="feedback" id="gameFeedback">
+      اختاري الإجابة الصح يا ملاكي 💗
+    </div>
+
+    <button class="hint-btn" id="hintButton" onclick="showHint()">
+      💡 محتاجة تلميح؟
+    </button>
+
+    <!-- WIN MESSAGE -->
+    <div class="game-reward" id="gameReward">
+
+      <div class="reward-heart">💝</div>
+
+      <h2 style="color:#ffc1d8;margin:15px">
+        كسبتي يا ملاكي!
+      </h2>
+
+      <p style="line-height:2;color:#ffe7f0">
+        أثبتي إنك أذكى وأجمل مغامرة في العالم ده!
+        <br>
+        والمفاجأة الحقيقية مستنياكي تحت... ❤️
+      </p>
+
+      <div class="love-letter">
+
+        <h3>إلى ملاكي، من قلبي ❤️</h3>
+
+        يا ملاكي، يا أحلى حاجة حصلتلي...
+
+        عارفة إيه أكتر حاجة نفسي توصلك من الرسالة دي؟
+        إنك مش مجرد شخص موجود في حياتي وخلاص،
+        إنتِ إنسانة ليها مكانة وقيمة ومشاعر تستحق
+        إنها تتشاف وتتسمع وتتقدر.
+
+        <br><br>
+
+        أنا آسف على كل مرة خليتك تحسي فيها إنك
+        مش مهمة، وعلى كل موقف خلاكي تشكي في
+        مكانتك عندي.
+
+        يمكن مكنتش أقصد أوجع قلبك، لكن أنا فاهم
+        إن النية لوحدها مش كفاية، وإن اللي حصل
+        أثر فيكي، وده شيء أنا مش عايز أستهون بيه.
+
+        <br><br>
+
+        بحب ضحكتك، وتفاصيلك، وطريقتك،
+        والحاجات الصغيرة اللي يمكن إنتِ مش واخدة
+        بالك إنها بتخلّي يومي أحلى.
+
+        بحب إنك ملاكي، وبحب أدلعك وأقولك
+        يا بطتي ويا كوكتي، وبحب إن ليكي عالم
+        صغير جوا قلبي محدش يقدر ياخد مكانه.
+
+        <br><br>
+
+        نفسي أكون الشخص اللي تحسي معاه بالأمان،
+        اللي يسمعك من غير ما يقلل من زعلك،
+        واللي يفتكر إن الاهتمام مش رفاهية،
+        لكنه جزء أساسي من الحب.
+
+        <br><br>
+
+        مش هطلب منك تنسي اللي حصل في لحظة،
+        ومش هضغط عليكي عشان تسامحيني بسرعة.
+        أنا عايز أديكي سبب حقيقي يخليكي تشوفي
+        التغيير في أفعالي مش في كلامي بس.
+
+        <br><br>
+
+        لو كان ينفع أديكي هدية أكبر من العالم ده،
+        كنت هديكي عالم مليان ورد ونجوم وقلوب،
+        وكل نجمة فيه مكتوب عليها إنك تستاهلي
+        تكوني محبوبة ومقدّرة وسعيدة.
+
+        <br><br>
+
+        بحبك يا ملاكي، وآسف من قلبي.
+        ونفسي نفضل نتعلم إزاي نحب بعض
+        بطريقة أحسن وأجمل كل يوم.
+
+        <div class="ending">
+          Forever my favorite person ♡
+          <br>
+          بحبك يا كوكتي 💗
+        </div>
+
+      </div>
+
+      <button class="btn" onclick="heartRain()" style="margin-top:20px">
+        مطر قلوب لملاك 💗
+      </button>
+
+      <button class="hint-btn" onclick="goTo('memories')" style="display:block;margin:15px auto">
+        اكتشفي باقي المفاجآت ↓
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section class="memories" id="memories">
+  <h2 class="section-title">حاجات حلوة بتفكرني بيكي</h2>
+  <p class="section-sub">
+    كل صورة ليها حكاية، وكل حكاية ليها مكان في قلبي.
+  </p>
+
+  <div class="memory-grid">
+
+    <div class="memory reveal">
+      <img src="memory1.jpg" alt="ذكرى جميلة">
+      <p>ذكرى نفسي أفضل فاكرها دايمًا ♡</p>
+    </div>
+
+    <div class="memory reveal">
+      <img src="memory2.jpg" alt="ذكرى جميلة">
+      <p>من أحلى اللحظات اللي عشتها معاكي</p>
+    </div>
+
+    <div class="memory reveal">
+      <img src="memory3.jpg" alt="ذكرى جميلة">
+      <p>تفاصيل صغيرة بس غالية عندي</p>
+    </div>
+
+    <div class="memory reveal">
+      <img src="memory4.jpg" alt="ذكرى جميلة">
+      <p>وأحلى ذكريات لسه مستنيين نعيشها</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FINAL PROMISE -->
+<section class="promise">
+
+  <div class="eyebrow">ONE LAST THING...</div>
+
+  <h2>قبل ما تمشي يا ملاكي</h2>
+
+  <div class="promise-box">
+
+    عايز أقولك حاجة من غير أي مبالغة...
+
+    <br><br>
+
+    أنا عارف إن اللي حصل وجعك، ومش هطلب منك تنسيه
+    أو تتعاملي كأن مفيش حاجة حصلت.
+
+    ومش هقول إن نيتي كانت كويسة وكأن ده يمسح أثر تصرفاتي.
+    أنا مسؤول عن الطريقة اللي اتعاملت بيها معاكي،
+    حتى لو مكنش قصدي أزعلك.
+
+    <br><br>
+
+    إنتِ تستاهلي تحسي إنك مهمة، مش تسمعي الكلام ده بس.
+    تستاهلي اهتمام يظهر في التفاصيل،
+    وفي السؤال، وفي الوقت، وفي طريقة الكلام،
+    وفي إني أسمعك لما تكوني زعلانة.
+
+    <br><br>
+
+    مش عايز أكون الشخص اللي يزعلك وبعدها يقولك بحبك
+    وخلاص. عايز أكون شخص يراعي قلبك،
+    ويعرف قيمة وجودك، ويحاول كل يوم يكون أحسن.
+
+    <br><br>
+
+    أنا بحبك يا ملاكي، وبحب دنيتك وتفاصيلك،
+    وبحب إنك تكوني جزء جميل من أيامي.
+
+    <br><br>
+
+    ولو محتاجة وقت، هحترم ده،
+    ولو محتاجة تتكلمي، هسمعك.
+
+    مش هضغط عليكي عشان تسامحيني،
+    لأن اللي يهمني إنك تكوني مرتاحة ومحسوسة ومقدّرة.
+
+    <br><br>
+
+    <strong style="color:#ffc1d8">
+      آسف يا بطتي... ونفسي أكون قد الحب اللي بقولك عليه. ♡
+    </strong>
+
+  </div>
+
+  <div class="big-love">I Love You, Malak ♡</div>
+
+  <button class="btn" onclick="finalSurprise()">
+    اضغطي هنا يا كوكتي 🎁
+  </button>
+
+  <div id="finalMessage" style="display:none;margin-top:25px;color:#ffc1d8;line-height:2">
+    إنتِ تستاهلي أحلى عالم في الدنيا كلها 💗
+    <br>
+    This little universe is yours.
+  </div>
+
+</section>
+
+<footer>
+  Made with love, just for Malak ♡
+  <br><br>
+  A little reminder that you matter.
+</footer>
+
+<button class="music-btn" onclick="toggleMusic()" id="musicBtn">
+  ♫
+</button>
+
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// STARS
+const stars=document.getElementById('stars');
+
+for(let i=0;i<90;i++){
+  const star=document.createElement('div');
+  star.className='star';
+  star.style.left=Math.random()*100+'%';
+  star.style.top=Math.random()*100+'%';
+  star.style.width=(Math.random()*3+1)+'px';
+  star.style.height=star.style.width;
+  star.style.animationDelay=Math.random()*3+'s';
+  stars.appendChild(star);
+}
+
+// SCROLL
+function goTo(id){
+  document.getElementById(id).scrollIntoView({
+    behavior:'smooth'
+  });
+}
+
+// ENVELOPE
+let opened=false;
+
+function openLetter(){
+  if(opened)return;
+  opened=true;
+
+  document.getElementById('envelope').classList.add('open');
+
+  burst(window.innerWidth/2,window.innerHeight*.65,15);
+}
+
+// HEART EFFECT
+document.addEventListener('click',function(e){
+  if(
+    e.target.closest('button') ||
+    e.target.closest('.envelope') ||
+    e.target.closest('.memory')
+  ){
+    burst(e.clientX,e.clientY,5);
+  }
+});
+
+function burst(x,y,count){
+  const emojis=['💗','💕','♡','✨','💖','🌸'];
+
+  for(let i=0;i<count;i++){
+    const h=document.createElement('div');
+
+    h.className='float-heart';
+    h.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+
+    h.style.left=(x+(Math.random()-.5)*100)+'px';
+    h.style.top=(y+(Math.random()-.5)*40)+'px';
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),1600);
+  }
+}
+
+// THE LOST HEARTS GAME
+
+const levels=[
+{
+  emoji:"🔮",
+  title:"المرحلة الأولى: الرقم المفقود",
+  question:"2 ❤️ — 4 ❤️ — 6 ❤️ — ؟<br><br>إيه الرقم اللي يكمل التسلسل؟",
+  choices:["7","8","10","12"],
+  answer:"8",
+  hint:"كل مرة بنزود رقمين 😉"
+},
+{
+  emoji:"🗝️",
+  title:"المرحلة الثانية: الكلمة السرية",
+  question:"رتبي الحروف دي عشان تكتشفي الكلمة:<br><br><b style='font-size:30px;color:#ffc1d8'>ك ـ و ـ ك ـ ت ـ ي</b><br><br>إيه الكلمة الصحيحة؟",
+  choices:["ملاكي","كوكتي","بطتي","حبيبتي"],
+  answer:"كوكتي",
+  hint:"ده الاسم اللي بحب أدلعك بيه 💗"
+},
+{
+  emoji:"🧠",
+  title:"المرحلة الثالثة: اختبار الذاكرة",
+  question:"احفظي ترتيب الرموز لمدة 3 ثواني:<br><br><span id='memorySymbols' style='font-size:35px'>🌸 💗 ⭐</span><br><br>وبعدين اختاري الترتيب الصحيح!",
+  choices:[
+    "💗 🌸 ⭐",
+    "🌸 💗 ⭐",
+    "⭐ 💗 🌸",
+    "🌸 ⭐ 💗"
+  ],
+  answer:"🌸 💗 ⭐",
+  hint:"خدي بالك من ترتيب الوردة والقلب والنجمة!"
+}
+];
+
+let currentLevel=0;
+let attempts=0;
+let hintUsed=false;
+
+function renderLevel(){
+
+  const level=levels[currentLevel];
+
+  document.getElementById('gameProgress').innerText=
+  `المرحلة ${currentLevel+1} من 3`;
+
+  document.getElementById('progressFill').style.width=
+  (currentLevel/3*100)+'%';
+
+  document.getElementById('gameEmoji').innerText=level.emoji;
+
+  document.getElementById('gameTitle').innerText=level.title;
+
+  document.getElementById('gameQuestion').innerHTML=level.question;
+
+  document.getElementById('gameFeedback').innerText=
+  "اختاري الإجابة الصح يا ملاكي 💗";
+
+  document.getElementById('hintButton').style.display='inline-block';
+
+  hintUsed=false;
+
+  const choices=document.getElementById('gameChoices');
+
+  choices.innerHTML='';
+
+  level.choices.forEach(choice=>{
+
+    const button=document.createElement('button');
+
+    button.className='game-choice';
+    button.innerText=choice;
+
+    button.onclick=()=>checkAnswer(choice,button);
+
+    choices.appendChild(button);
+
+  });
+
+  if(currentLevel===2){
+
+    setTimeout(()=>{
+
+      const symbols=document.getElementById('memorySymbols');
+
+      if(symbols && currentLevel===2){
+        symbols.innerText="❓ ❓ ❓";
+      }
+
+    },3000);
+
+  }
+}
+
+function showHint(){
+
+  const level=levels[currentLevel];
+
+  if(hintUsed)return;
+
+  document.getElementById('gameFeedback').innerText=
+  "💡 التلميح: "+level.hint;
+
+  hintUsed=true;
+
+  document.getElementById('hintButton').style.display='none';
+}
+
+function checkAnswer(choice,button){
+
+  const level=levels[currentLevel];
+
+  const feedback=document.getElementById('gameFeedback');
+
+  if(choice===level.answer){
+
+    feedback.innerText="إجابة صحيحة يا شطورة! 💗";
+
+    document.getElementById('gameChoices')
+    .querySelectorAll('button')
+    .forEach(b=>b.disabled=true);
+
+    button.style.background='#b58bdc55';
+    button.style.borderColor='#ffc1d8';
+
+    burst(
+      button.getBoundingClientRect().left+30,
+      button.getBoundingClientRect().top,
+      12
+    );
+
+    setTimeout(()=>{
+
+      currentLevel++;
+
+      if(currentLevel<levels.length){
+        renderLevel();
+      }else{
+        winGame();
+      }
+
+    },1200);
+
+  }else{
+
+    attempts++;
+
+    feedback.innerText=
+    "مش دي يا كوكتي، حاولي تاني! 💕";
+
+    if(attempts%2===0 && !hintUsed){
+      feedback.innerText+=" فكري فيها شوية، إنتِ تقدري!";
+    }
+
+    button.style.borderColor='#ff8eae';
+    button.style.background='#ff8eae22';
+
+    setTimeout(()=>{
+      button.style.borderColor='#ffb4d055';
+      button.style.background='#ffffff12';
+    },700);
+
+  }
+}
+
+function winGame(){
+
+  document.getElementById('progressFill').style.width='100%';
+
+  document.getElementById('gameProgress').innerText=
+  "اكتملت المغامرة! ✨";
+
+  document.getElementById('gameEmoji').style.display='none';
+  document.getElementById('gameTitle').style.display='none';
+  document.getElementById('gameQuestion').style.display='none';
+  document.getElementById('gameChoices').style.display='none';
+  document.getElementById('gameFeedback').style.display='none';
+  document.getElementById('hintButton').style.display='none';
+
+  document.getElementById('gameReward').style.display='block';
+
+  heartRain();
+
+}
+
+function heartRain(){
+
+  for(let i=0;i<35;i++){
+
+    setTimeout(()=>{
+
+      burst(
+        Math.random()*window.innerWidth,
+        Math.random()*window.innerHeight,
+        4
+      );
+
+    },i*100);
+
+  }
+
+}
+
+// SCROLL ANIMATIONS
+const observer=new IntersectionObserver(entries=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+
+  });
+
+},{threshold:.15});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+  observer.observe(el);
+});
+
+// MUSIC
+let playing=false;
+
+function toggleMusic(){
+
+  const music=document.getElementById('music');
+  const btn=document.getElementById('musicBtn');
+
+  if(!playing){
+
+    music.play().then(()=>{
+
+      playing=true;
+      btn.innerText='♫';
+
+    }).catch(()=>{
+
+      alert('ضيف ملف song.mp3 في نفس فولدر الموقع الأول 💗');
+
+    });
+
+  }else{
+
+    music.pause();
+    playing=false;
+    btn.innerText='♫';
+
+  }
+
+}
+
+// FINAL SURPRISE
+function finalSurprise(){
+
+  const message=document.getElementById('finalMessage');
+
+  message.style.display='block';
+
+  heartRain();
+
+  message.scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+
+}
+
+renderLevel();
+
+</script>
+
+</body>
+</html>
